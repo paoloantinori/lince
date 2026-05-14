@@ -75,6 +75,37 @@ sandbox_level = "normal"          # paranoid | normal | permissive (or custom; s
 # Uncomment to force a specific backend (overrides the OS default):
 # sandbox_backend = "nono"
 
+[agents.zai]
+command = ["agent-sandbox", "run", "-p", "{project_dir}", "--id", "{agent_id}", "--agent", "zai"]
+pane_title_pattern = "agent-sandbox"
+status_pipe_name = "claude-status"
+display_name = "ZAI"
+short_label = "ZAI"
+color = "blue"
+sandboxed = true
+has_native_hooks = true
+home_ro_dirs = ["~/.cc-mirror/zai/native/"]
+home_rw_dirs = ["~/.cc-mirror/zai/config/"]
+providers = ["__discover__"]
+sandbox_level = "permissive"
+
+[agents.zai.env_vars]
+ANTHROPIC_API_KEY = "$ANTHROPIC_API_KEY"
+
+[agents.zai-unsandboxed]
+command = ["zai"]
+pane_title_pattern = "zai"
+status_pipe_name = "claude-status"
+display_name = "ZAI (unsandboxed)"
+short_label = "ZAU"
+color = "red"
+sandboxed = false
+has_native_hooks = true
+providers = ["__discover__"]
+
+[agents.zai-unsandboxed.env_vars]
+ANTHROPIC_API_KEY = "$ANTHROPIC_API_KEY"
+
 # Native hook events emitted by claude-status-hook.sh → canonical AgentStatus.
 # See LINCE-118 / LINCE-122. Canonical values: running | input | permission | stopped.
 [agents.claude.event_map]
